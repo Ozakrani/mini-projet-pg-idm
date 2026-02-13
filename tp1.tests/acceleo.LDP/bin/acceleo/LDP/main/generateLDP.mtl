@@ -1,0 +1,47 @@
+[comment encoding = UTF-8 /]
+[module generateLDP('http://LDP/1.0')]
+
+[template public generateMain(p : Processus)]
+[comment @main /]
+[file ('Main.java', false, 'UTF-8')]
+package generate;
+
+public class Main {
+
+    public static void main(String... argv) {
+
+[for (a : Activite | p.activites)]
+[generateActivity(a)/]
+[/for]
+
+    }
+}
+[/file]
+[/template]
+
+
+[template public generateActivity(a : Activite)]
+// Activité : [a.name/]
+[for (act : Action | a.actions)]
+[generateAction(act)/]
+[/for]
+[/template]
+
+
+[template public generateAction(anAction : Action)]
+[if (anAction.oclIsTypeOf(ActionInit))]
+[let ai : ActionInit = anAction.oclAsType(ActionInit)]
+[ai.type/] [ai.variableName/][if (ai.value <> null and ai.value <> '')] = [ai.value/][/if];
+[/let]
+
+[elseif (anAction.oclIsTypeOf(ActionObject))]
+[let ao : ActionObject = anAction.oclAsType(ActionObject)]
+[ao.className/] [ao.variableName/] = new [ao.className/]();
+[/let]
+
+[elseif (anAction.oclIsTypeOf(ActionCall))]
+[let ac : ActionCall = anAction.oclAsType(ActionCall)]
+[if (ac.resultVar <> null and ac.resultVar <> '')][ac.resultVar/] = [/if][ac.objectName/].[ac.methodName/]([for (p : String | ac.parameters) separator(', ')][p/][/for]);
+[/let]
+[/if]
+[/template]

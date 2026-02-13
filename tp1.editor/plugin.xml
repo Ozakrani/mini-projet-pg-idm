@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated LDP -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="LDP.presentation.LDPModelWizardID"
+            name="%_UI_LDPModelWizard_label"
+            class="LDP.presentation.LDPModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/LDPModelFile.gif">
+         <description>%_UI_LDPModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated LDP -->
+      <editor
+            id="LDP.presentation.LDPEditorID"
+            name="%_UI_LDPEditor_label"
+            icon="icons/full/obj16/LDPModelFile.gif"
+            extensions="ldp"
+            class="LDP.presentation.LDPEditor"
+            contributorClass="LDP.presentation.LDPActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>
